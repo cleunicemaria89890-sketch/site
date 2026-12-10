@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stalker Suite - Admin</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🕵️ Stalker Suite</h1>
+            <p>Painel de Engenharia Social e Telemetria</p>
+        </header>
+
+        <div class="admin-grid">
+            <!-- Coluna Esquerda: Criar Isca -->
+            <section class="card">
+                <h2>1. Configurar Isca</h2>
+                <p class="subtitle">Defina como o link aparecerá para o alvo.</p>
+                
+                <div class="form-group">
+                    <label for="slug">Slug (Identificador Único)</label>
+                    <input type="text" id="slug" placeholder="ex: maria" required pattern="[a-z0-9-]+">
+                </div>
+
+                <div class="form-group">
+                    <label for="page-title">Título da Página (H1)</label>
+                    <input type="text" id="page-title" value="Verificação de Segurança" placeholder="Ex: Aviso de Segurança">
+                </div>
+
+                <div class="form-group">
+                    <label for="hook-message">Mensagem de Isca (O gancho)</label>
+                    <textarea id="hook-message" rows="3" placeholder="Ex: Detectamos atividade suspeita...">Detectamos atividade suspeita na sua conta. Para evitar o bloqueio permanente, confirme sua identidade agora mesmo.</textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="cta-text">Texto do Botão Principal (CTA)</label>
+                    <input type="text" id="cta-text" value="Confirmar Identidade" placeholder="Ex: Confirmar Agora">
+                </div>
+
+                <div class="form-group">
+                    <label for="target-links">Links de Destino (Título|URL)</label>
+                    <textarea id="target-links" rows="4" placeholder="Suporte|https://wa.me/5511999999999">Instagram Oficial|https://instagram.com
+Suporte Técnico|https://wa.me/5511999999999</textarea>
+                </div>
+
+                <button id="generate-btn" class="btn-primary">Gerar Link e Salvar Configuração</button>
+                <div id="generated-url" class="generated-url hidden">
+                    <strong>Link Gerado (Copiado!):</strong>
+                    <span id="url-text"></span>
+                </div>
+            </section>
+
+            <!-- Coluna Direita: Status e Instruções -->
+            <section class="card">
+                <h2>2. Status do Sistema</h2>
+                <p class="subtitle">Acompanhe as configurações ativas.</p>
+                
+                <div id="active-configs" class="active-configs">
+                    <p class="empty">Nenhuma isca criada ainda.</p>
+                </div>
+
+                <div class="instructions">
+                    <h3>Como usar:</h3>
+                    <ol>
+                        <li>Preencha os dados da isca ao lado.</li>
+                        <li>Clique em "Gerar Link".</li>
+                        <li>O link será copiado para sua área de transferência.</li>
+                        <li>Envie o link para o alvo via WhatsApp, SMS ou E-mail.</li>
+                        <li>Monitore seu Discord para receber a telemetria em tempo real.</li>
+                    </ol>
+                    <p class="warning">⚠️ <strong>Nota:</strong> As configurações são salvas no <code>localStorage</code> deste navegador. Se você limpar o cache do navegador, as iscas serão perdidas. Para produção, considere salvar em um arquivo <code>profiles.json</code> no repositório.</p>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
