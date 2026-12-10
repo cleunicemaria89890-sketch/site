@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel Admin — Stalker Suite</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="admin">
+<main class="wrap">
+  <header class="head">
+    <h1>Stalker Suite <span class="tag">Admin</span></h1>
+    <p class="sub">Gerador de iscas com rastreio via webhook</p>
+  </header>
+
+  <section class="card">
+    <h2>Webhook</h2>
+    <label>Discord Webhook URL
+      <input id="webhook" type="url" placeholder="https://discord.com/api/webhooks/..." autocomplete="off" spellcheck="false">
+    </label>
+    <div class="row">
+      <button id="saveWebhook" class="btn ghost" type="button">Salvar webhook</button>
+      <span id="whStatus" class="hint"></span>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Criar isca</h2>
+    <label>Slug <input id="slug" value="teste" placeholder="teste"></label>
+    <label>Título <input id="title" value="Aviso Importante" placeholder="Aviso Importante"></label>
+    <label>Mensagem <textarea id="message" rows="3" placeholder="Sua conta foi comprometida.">Sua conta foi comprometida.</textarea></label>
+    <label>CTA <input id="cta" value="Recuperar Conta" placeholder="Recuperar Conta"></label>
+    <label>Links (um por linha, formato <code>Rótulo|URL</code>)
+      <textarea id="links" rows="3" spellcheck="false" placeholder="Suporte|https://wa.me/5511999999999">Suporte|https://wa.me/5511999999999</textarea>
+    </label>
+    <label class="check"><input type="checkbox" id="geo"> Pedir localização precisa (abre o popup do navegador)</label>
+    <div class="row">
+      <button id="generate" class="btn" type="button">Gerar link</button>
+      <button id="saveLure" class="btn ghost" type="button">Salvar isca</button>
+    </div>
+    <div id="out" class="out" hidden>
+      <input id="linkOut" readonly>
+      <button id="copy" class="btn small" type="button">Copiar</button>
+      <a id="openLink" class="btn small ghost" target="_blank" rel="noopener">Abrir</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Iscas salvas</h2>
+    <ul id="list" class="list"></ul>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
